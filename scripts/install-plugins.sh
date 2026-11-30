@@ -13,7 +13,7 @@ command -v "$CLAUDE_BIN" >/dev/null 2>&1 || {
 }
 
 echo "Version: $("$CLAUDE_BIN" --version 2>/dev/null || echo 'unknown')"
-echo "(ponytail needs Claude Code 2.1.290 or newer)"
+echo "(ponytail needs Claude Code 2.1.290 or newer, filetree 2.1.306 or newer)"
 echo
 
 # Marketplaces that Claude Code does not have by default. If already added, the error is harmless.
@@ -43,6 +43,9 @@ add_marketplace nextlevelbuilder/ui-ux-pro-max-skill
 install_plugin ui-ux-pro-max@ui-ux-pro-max-skill
 
 install_plugin context7@claude-plugins-official
+
+add_marketplace data-goblin/claude-code-filetree
+install_plugin filetree@claude-code-filetree
 
 echo
 echo "Done. Next:"

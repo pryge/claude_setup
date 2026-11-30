@@ -73,6 +73,8 @@ These skills come with your account. Some need you to sign in to a service (for 
 | `artifact-design` | Auto | Design rules for "artifacts" (standalone pages in claude.ai) | Used when publishing pages |
 | `artifact-diagramming` | Auto | Diagrams inside artifacts | "Draw a database schema" |
 | `artifact-capabilities` | Auto | What artifacts can do: saving state, data | Used together with artifacts |
+| `humanize` | Auto | Your own skill: makes text sound human, Ukrainian and English | "Write an email to a client" |
+| `note` | Manual | Your own skill: saves useful things from the chat into your Obsidian vault | `/note` |
 | `plugin-authoring` | Auto | Changes Claude's own interface (themes, panels, commands) | "Make a color theme for Claude" |
 | `built-in-browser` | Auto | Controls the browser built into the app | "Open the site and read the text" |
 | `chrome-browser` | Auto | Controls your Chrome through the extension | "Open my mail in Chrome" |
@@ -221,6 +223,12 @@ Not a skill and not a command. Add the words `use context7` to your request.
 |---|---|
 | `use context7, how do I write a nested select in Prisma` | Claude fetches current Prisma documentation |
 | `use context7, Jest: how to mock a module` | Jest documentation |
+
+---
+
+## 8b. Plugin: filetree (file tree panel)
+
+A panel beside the chat, not a skill. Keys: `s` search by name, `q` search in file contents, `d` diff, `z` jump to a folder. Files Claude reads or edits light up in the tree.
 
 ---
 

@@ -16,7 +16,7 @@ You need: Claude Code (with the `claude` command in the terminal) and `git`. Cla
 git clone https://github.com/pryge/claude_setup.git ~/claude-setup && ~/claude-setup/scripts/install-plugins.sh
 ```
 
-The script installs all six plugins. You can run it again: plugins already installed are skipped. If `claude` is not in your PATH, give the path: `CLAUDE_BIN=/path/to/claude ~/claude-setup/scripts/install-plugins.sh`.
+The script installs all seven plugins. You can run it again: plugins already installed are skipped. If `claude` is not in your PATH, give the path: `CLAUDE_BIN=/path/to/claude ~/claude-setup/scripts/install-plugins.sh`.
 
 Then restart Claude Code and do two one-time steps in each project (see section 3): `/impeccable init` and `/setup-matt-pocock-skills`.
 
@@ -38,6 +38,9 @@ If the script does not work, run these commands by hand inside Claude Code:
 /plugin install ui-ux-pro-max@ui-ux-pro-max-skill
 
 /plugin install context7@claude-plugins-official
+
+/plugin marketplace add data-goblin/claude-code-filetree
+/plugin install filetree@claude-code-filetree
 ```
 
 Plugins are stored in `~/.claude`, not in this repo. Check them with `/plugin` or `claude plugin list`.
@@ -48,6 +51,7 @@ Plugins are stored in `~/.claude`, not in this repo. Check them with `/plugin` o
 - **mattpocock-skills**: prototypes, research, domain glossary, module design, planning interviews.
 - **ui-ux-pro-max**: searchable design database (palettes, font pairs, styles, UX rules).
 - **context7**: current library documentation (NestJS, Prisma, Three.js, Jest, Cypress) on request.
+- **filetree**: a file tree panel next to the chat (git status, search, diff). Files Claude reads or edits light up in the tree. Needs Claude Code 2.1.306 or newer.
 
 Known costs, from the review before installing: impeccable runs a binary on every file edit, and ponytail adds hooks to every session and writes a CSV file to disk. To turn either off, run `/plugin disable <name>`.
 
@@ -61,6 +65,7 @@ Known costs, from the review before installing: impeccable runs a binary on ever
 | **mattpocock-skills** | Prototypes, research, glossary, modules, plans | `/grill-me`, `/prototype`, `/research`, `/domain-modeling`, `/tdd`, `/diagnosing-bugs`, `/handoff` | See section 3 |
 | **ui-ux-pro-max** | Design database: palettes, font pairs, styles, UX rules | `/design`, `/design-system`, `/ui-styling`, `/brand` | Choosing a style and colors, before coding the layout |
 | **context7** | Current library documentation | Add `use context7` to your request | When unsure about a library's syntax or version |
+| **filetree** | File tree panel with git status and search | Opens beside the chat; keys: `s` search, `q` search in files, `d` diff, `z` jump to folder | When you want to see what Claude is touching |
 
 Every command and skill, with a short explanation, is in [docs/COMMANDS.md](docs/COMMANDS.md).
 
@@ -99,6 +104,7 @@ Every command and skill, with a short explanation, is in [docs/COMMANDS.md](docs
 | What | Where | Who creates it |
 |---|---|---|
 | Plugins and their settings | `~/.claude/settings.json`, `~/.claude/plugins/` | `/plugin install` |
+| Your own skills (`humanize`, `note`) | `~/.claude/skills/synced/` | You, not this repo. They are not installed by the script |
 | Project rules (language, stack, commands) | `CLAUDE.md` in the project root | `scripts/init-project.sh`, then you |
 | Product and style notes | `PRODUCT.md`, `DESIGN.md` in the project root | `/impeccable init` |
 | Glossary and decisions | `GLOSSARY.md`, `docs/adr/` in the project | `/setup-matt-pocock-skills`, `/domain-modeling` |
@@ -128,7 +134,7 @@ Update one plugin at a time and check what changed, because plugins run code.
 ## 7. Files in this repo
 
 ```text
-scripts/install-plugins.sh    installs all six plugins in one command
+scripts/install-plugins.sh    installs all seven plugins in one command
 scripts/init-project.sh       copies the CLAUDE.md template into a project, never overwrites
 templates/project/CLAUDE.md   project rules template (English replies)
 docs/COMMANDS.md              reference of all commands and skills (tables)
@@ -144,5 +150,6 @@ THIRD_PARTY_LICENSES.md       licenses of the plugins the script installs
 - [mattpocock/skills](https://github.com/mattpocock/skills), MIT
 - [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), MIT
 - [upstash/context7](https://github.com/upstash/context7), Apache-2.0
+- [data-goblin/claude-code-filetree](https://github.com/data-goblin/claude-code-filetree), MIT
 
 Files in this repo are MIT ([LICENSE](LICENSE)). Full license texts for the plugins are in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
