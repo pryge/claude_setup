@@ -13,7 +13,7 @@ command -v "$CLAUDE_BIN" >/dev/null 2>&1 || {
 }
 
 echo "Version: $("$CLAUDE_BIN" --version 2>/dev/null || echo 'unknown')"
-echo "(ponytail needs Claude Code 2.1.290 or newer, filetree 2.1.306 or newer)"
+echo "(ponytail needs Claude Code 2.1.290 or newer, filetree 2.1.306 or newer, claude-seo 1.0.33 or newer)"
 echo
 
 # Marketplaces that Claude Code does not have by default. If already added, the error is harmless.
@@ -47,8 +47,15 @@ install_plugin context7@claude-plugins-official
 add_marketplace data-goblin/claude-code-filetree
 install_plugin filetree@claude-code-filetree
 
+add_marketplace ayghri/i-have-adhd
+install_plugin i-have-adhd@i-have-adhd
+
+add_marketplace AgriciDaniel/claude-seo
+install_plugin claude-seo@agricidaniel-claude-seo
+
 echo
 echo "Done. Next:"
 echo "  1. Restart Claude Code so the plugins load."
 echo "  2. In your project folder, run /impeccable init and /setup-matt-pocock-skills (once per project)."
-echo "  3. Check: /plugin, or \`$CLAUDE_BIN plugin list\`."
+echo "  3. For websites: run /seo setup once (claude-seo installs its own Python environment and a headless browser)."
+echo "  4. Check: /plugin, or \`$CLAUDE_BIN plugin list\`."

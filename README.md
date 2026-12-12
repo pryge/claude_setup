@@ -16,7 +16,7 @@ You need: Claude Code (with the `claude` command in the terminal) and `git`. Cla
 git clone https://github.com/pryge/claude_setup.git ~/claude-setup && ~/claude-setup/scripts/install-plugins.sh
 ```
 
-The script installs all seven plugins. You can run it again: plugins already installed are skipped. If `claude` is not in your PATH, give the path: `CLAUDE_BIN=/path/to/claude ~/claude-setup/scripts/install-plugins.sh`.
+The script installs all nine plugins. You can run it again: plugins already installed are skipped. If `claude` is not in your PATH, give the path: `CLAUDE_BIN=/path/to/claude ~/claude-setup/scripts/install-plugins.sh`.
 
 Then restart Claude Code and do two one-time steps in each project (see section 3): `/impeccable init` and `/setup-matt-pocock-skills`.
 
@@ -41,6 +41,12 @@ If the script does not work, run these commands by hand inside Claude Code:
 
 /plugin marketplace add data-goblin/claude-code-filetree
 /plugin install filetree@claude-code-filetree
+
+/plugin marketplace add ayghri/i-have-adhd
+/plugin install i-have-adhd@i-have-adhd
+
+/plugin marketplace add AgriciDaniel/claude-seo
+/plugin install claude-seo@agricidaniel-claude-seo
 ```
 
 Plugins are stored in `~/.claude`, not in this repo. Check them with `/plugin` or `claude plugin list`.
@@ -52,8 +58,10 @@ Plugins are stored in `~/.claude`, not in this repo. Check them with `/plugin` o
 - **ui-ux-pro-max**: searchable design database (palettes, font pairs, styles, UX rules).
 - **context7**: current library documentation (NestJS, Prisma, Three.js, Jest, Cypress) on request.
 - **filetree**: a file tree panel next to the chat (git status, search, diff). Files Claude reads or edits light up in the tree. Needs Claude Code 2.1.306 or newer.
+- **i-have-adhd**: answer format for an ADHD reader (action first, numbered steps, no tangents). Off by default; `/i-have-adhd` turns it on for a session.
+- **claude-seo**: SEO audits for websites (technical SEO, content, schema, speed, AI search, local SEO). After installing, run `/seo setup` once.
 
-Known costs, from the review before installing: impeccable runs a binary on every file edit, and ponytail adds hooks to every session and writes a CSV file to disk. To turn either off, run `/plugin disable <name>`.
+Known costs, from the review before installing: impeccable runs a binary on every file edit, and ponytail adds hooks to every session and writes a CSV file to disk. claude-seo runs a Python check on every file read, write, edit and search, and `/seo setup` installs its own Python environment and a headless browser. To turn any of them off, run `/plugin disable <name>`.
 
 ## 2. What goes where
 
@@ -66,6 +74,8 @@ Known costs, from the review before installing: impeccable runs a binary on ever
 | **ui-ux-pro-max** | Design database: palettes, font pairs, styles, UX rules | `/design`, `/design-system`, `/ui-styling`, `/brand` | Choosing a style and colors, before coding the layout |
 | **context7** | Current library documentation | Add `use context7` to your request | When unsure about a library's syntax or version |
 | **filetree** | File tree panel with git status and search | Opens beside the chat; keys: `s` search, `q` search in files, `d` diff, `z` jump to folder | When you want to see what Claude is touching |
+| **i-have-adhd** | ADHD-friendly answer format | `/i-have-adhd` to turn on, "stop adhd mode" to turn off. Always-on: `touch ~/.claude/.i-have-adhd-always` | When you want short, numbered answers |
+| **claude-seo** | SEO audits and plans for a website | `/seo setup` once, then `/seo audit <url>`, `/seo page <url>`, `/seo schema <url>`, `/seo local <url>`, `/seo geo <url>` | A site is live (or on a staging URL) and you want it found in Google |
 
 Every command and skill, with a short explanation, is in [docs/COMMANDS.md](docs/COMMANDS.md).
 
@@ -134,7 +144,7 @@ Update one plugin at a time and check what changed, because plugins run code.
 ## 7. Files in this repo
 
 ```text
-scripts/install-plugins.sh    installs all seven plugins in one command
+scripts/install-plugins.sh    installs all nine plugins in one command
 scripts/init-project.sh       copies the CLAUDE.md template into a project, never overwrites
 templates/project/CLAUDE.md   project rules template (English replies)
 docs/COMMANDS.md              reference of all commands and skills (tables)
@@ -151,5 +161,7 @@ THIRD_PARTY_LICENSES.md       licenses of the plugins the script installs
 - [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), MIT
 - [upstash/context7](https://github.com/upstash/context7), Apache-2.0
 - [data-goblin/claude-code-filetree](https://github.com/data-goblin/claude-code-filetree), MIT
+- [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd), MIT
+- [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo), MIT
 
 Files in this repo are MIT ([LICENSE](LICENSE)). Full license texts for the plugins are in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).

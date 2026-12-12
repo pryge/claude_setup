@@ -232,6 +232,49 @@ A panel beside the chat, not a skill. Keys: `s` search by name, `q` search in fi
 
 ---
 
+## 8c. Plugin: i-have-adhd (ADHD-friendly answers)
+
+| Command | What it does |
+|---|---|
+| `/i-have-adhd` | Turns it on for the session: action first, numbered steps, no tangents, specific time estimates. Manual: Claude never starts it by itself |
+| "stop adhd mode" or "normal mode" | Turns it off |
+
+Always-on (optional): `touch ~/.claude/.i-have-adhd-always`. A hook then loads the rules at the start of every session. Without that file the plugin changes nothing.
+
+---
+
+## 8d. Plugin: claude-seo (SEO audits)
+
+Run `/seo setup` once after installing (own Python environment and a headless browser). `/seo doctor` checks that it works. Every command is `/seo <command> <url>`. Free; no API keys needed for the basics.
+
+| Command | What it does |
+|---|---|
+| `/seo setup` | Creates the Python environment and Chromium |
+| `/seo doctor` | Checks that everything is ready, changes nothing |
+| `/seo audit <url>` | Full site audit with parallel agents and a prioritized plan (10 to 15 min) |
+| `/seo page <url>` | Deep analysis of one page |
+| `/seo plan <type>` | SEO plan: saas, local, ecommerce, publisher, agency |
+| `/seo technical <url>` | Technical SEO: crawlability, indexing, speed, Core Web Vitals |
+| `/seo content <url>` | E-E-A-T and content quality |
+| `/seo content-brief <topic>` | Brief: keywords, outline, internal links |
+| `/seo schema <url>` | Finds, validates and writes Schema.org markup |
+| `/seo sitemap <url or generate>` | Analyzes or generates an XML sitemap |
+| `/seo images <url>` | Image optimization |
+| `/seo local <url>` | Local SEO: Google Business Profile, reviews, map pack |
+| `/seo maps` | Maps intelligence: geo-grid, competitors |
+| `/seo geo <url>` | Readiness for AI search (AI Overviews, ChatGPT, Perplexity) |
+| `/seo agentic <url>` | Readiness for AI agents: llms.txt, WebMCP |
+| `/seo hreflang <url>` | Multi-language sites |
+| `/seo ecommerce <url>` | Online shops and product pages |
+| `/seo cluster <keyword>` | Groups keywords into topic clusters |
+| `/seo drift baseline` / `compare <url>` | Saves a snapshot and later shows what changed |
+| `/seo google` | Connects free Google APIs: Search Console, PageSpeed, GA4 |
+| `/seo backlinks <url>` | Backlink profile |
+
+Reports are saved as Markdown files. `/seo google report` makes a PDF, HTML or Excel report. There are also extension commands (image-gen, seranking, profound, bing, unlighthouse) that need their own accounts or keys.
+
+---
+
 ## 9. Quick workflows
 
 | Task | What to type |
@@ -243,6 +286,7 @@ A panel beside the chat, not a skill. Keys: `s` search by name, `q` search in fi
 | Unfamiliar library | `use context7` in your request |
 | Before merging | `/code-review`, `/security-review`, `/simplify` |
 | Commit and PR | `/ship` |
+| Check a website for Google | `/seo setup` (once) → `/seo audit <url>` → fix the top items → `/seo page <url>` |
 | Not sure what to pick | `/ask-matt` |
 
 ---
